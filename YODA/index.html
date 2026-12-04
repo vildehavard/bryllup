@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Administrasjon | Vilde & Håvard</title>
+
+    <!-- Skrifttyper -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         1. INNLOGGING
+         ======================================== -->
+
+    <section id="login-section" class="login-section" hidden>
+
+        <div class="login-card">
+
+            <img
+                src="../ASSETS/Images/botanical-top.png"
+                class="login-decoration"
+                alt=""
+            >
+
+            <h1>Vilde & Håvard</h1>
+
+            <h2>Administrasjon</h2>
+
+            <form id="login-form">
+
+                <label for="email">E-postadresse</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Passord</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <p id="login-error" class="error-message" role="alert" hidden></p>
+
+                <button type="submit" id="login-button" class="primary-button">
+                    Logg inn
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         2. DASHBOARD
+         ======================================== -->
+
+    <div id="dashboard" hidden>
+
+
+        <!-- NAVIGASJON -->
+
+        <nav class="admin-navigation">
+
+            <div class="admin-brand">
+                Vilde & Håvard
+                <span>Administrasjon</span>
+            </div>
+
+            <div class="navigation-actions">
+
+                <a href="../index.html" target="_blank" rel="noopener">
+                    Se nettsiden
+                </a>
+
+                <button id="logout-button" class="logout-button">
+                    Logg ut
+                </button>
+
+            </div>
+
+        </nav>
+
+
+        <main class="dashboard-container">
+
+            <header class="dashboard-header">
+
+                <div>
+
+                    <h1>Gjesteoversikt</h1>
+
+                    <p>3. juli 2027 · Lærdal</p>
+
+                </div>
+
+                <button id="refresh-button" class="secondary-button">
+                    Oppdater oversikt
+                </button>
+
+            </header>
+
+
+            <!-- ========================================
+                 3. STATISTIKK
+                 ======================================== -->
+
+            <section class="statistics-grid">
+
+                <article class="stat-card">
+
+                    <span class="stat-label">Inviterte</span>
+                    <strong id="count-total">0</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-label">Kommer fredag</span>
+                    <strong id="count-friday">0</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-label">Kommer lørdag</span>
+                    <strong id="count-saturday">0</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-label">Kommer ikke</span>
+                    <strong id="count-declined">0</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-label">Ikke svart</span>
+                    <strong id="count-pending">0</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-label">Mathensyn</span>
+                    <strong id="count-dietary">0</strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- SVARPROSENT -->
+
+            <section class="progress-card">
+
+                <div class="progress-heading">
+
+                    <span>Svarprosent</span>
+
+                    <strong id="response-percentage">0 %</strong>
+
+                </div>
+
+                <progress
+                    id="response-progress"
+                    value="0"
+                    max="100"
+                ></progress>
+
+                <p id="response-count">
+                    0 av 0 gjester har svart
+                </p>
+
+            </section>
+
+
+            <!-- ========================================
+                 4. FANER
+                 ======================================== -->
+
+            <div class="dashboard-tabs">
+
+                <button
+                    class="tab-button active"
+                    data-tab="guests"
+                >
+                    Gjester
+                </button>
+
+                <button
+                    class="tab-button"
+                    data-tab="dietary"
+                >
+                    Allergier og mathensyn
+                </button>
+
+                <button
+                    class="tab-button"
+                    data-tab="messages"
+                >
+                    Meldinger
+                </button>
+
+            </div>
+
+
+            <!-- ========================================
+                 5. GJESTEOVERSIKT
+                 ======================================== -->
+
+            <section id="guests-tab" class="tab-content">
+
+                <div class="table-toolbar">
+
+                    <!-- Søk og filtrering -->
+
+                    <div class="filter-controls">
+
+                        <input
+                            type="search"
+                            id="guest-search"
+                            placeholder="Søk etter gjest..."
+                            aria-label="Søk etter gjest"
+                        >
+
+                        <select id="status-filter" aria-label="Filtrer gjester">
+
+                            <option value="all">Alle gjester</option>
+                            <option value="both">Begge dager</option>
+                            <option value="saturday">Kun lørdag</option>
+                            <option value="friday-attending">Kommer fredag</option>
+                            <option value="saturday-attending">Kommer lørdag</option>
+                            <option value="declined">Kommer ikke</option>
+                            <option value="pending">Ikke svart</option>
+                            <option value="dietary">Har mathensyn</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Administrasjonsknapper -->
+
+                    <div class="table-actions">
+
+                        <button id="import-button" class="secondary-button">
+                            Importer Excel
+                        </button>
+
+                        <button id="export-button" class="secondary-button">
+                            Eksporter Excel
+                        </button>
+
+                        <button id="add-guest-button" class="primary-button">
+                            + Legg til gjest
+                        </button>
+
+                        <input
+                            type="file"
+                            id="import-file"
+                            accept=".xlsx,.xls,.csv"
+                            hidden
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <p id="visible-guest-count" class="result-count"></p>
+
+
+                <!-- Gjestetabell -->
+
+                <div class="table-wrapper">
+
+                    <table id="guest-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Navn</th>
+                                <th>Status</th>
+                                <th>Fredag</th>
+                                <th>Lørdag</th>
+                                <th>Mathensyn</th>
+                                <th>Svart dato</th>
+                                <th>Handlinger</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="guest-table-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 6. ALLERGIER OG MATHENSYN
+                 ======================================== -->
+
+            <section id="dietary-tab" class="tab-content" hidden>
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Allergier og mathensyn</h2>
+
+                        <p>Oversikt over gjester med registrerte mathensyn.</p>
+
+                    </div>
+
+                    <button id="export-dietary-button" class="secondary-button">
+                        Eksporter oversikt
+                    </button>
+
+                </div>
+
+                <!-- AUTOMATISK OPPTELLING AV MATHENSYN -->
+                <section class="dietary-statistics">
+
+                    <h3>Fordeling av mathensyn</h3>
+
+                    <p class="section-description">
+                        Velg et mathensyn for å se hvilke gjester det gjelder.
+                    </p>
+
+                    <div class="table-wrapper">
+
+                        <table class="dietary-statistics-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Mathensyn</th>
+                                    <th>Fredag</th>
+                                    <th>Lørdag</th>
+                                    <th>Totalt</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dietary-statistics-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- FILTRERING AV GJESTER MED MATHENSYN -->
+                <div class="dietary-filter">
+
+                    <h3 id="dietary-list-title">
+                        Gjester med mathensyn
+                    </h3>
+
+                    <button
+                        id="clear-dietary-filter"
+                        class="secondary-button"
+                        hidden
+                    >
+                        Vis alle
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Navn</th>
+                                <th>Fredag</th>
+                                <th>Lørdag</th>
+                                <th>Allergier og mathensyn</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="dietary-table-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 7. MELDINGER TIL BRUDEPARET
+                 ======================================== -->
+
+            <section id="messages-tab" class="tab-content" hidden>
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Meldinger til brudeparet</h2>
+
+                        <p>Meldinger sendt inn sammen med RSVP-svar.</p>
+
+                    </div>
+
+                </div>
+
+                <div id="messages-list" class="messages-list"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ========================================
+         8. LEGG TIL / REDIGER GJEST
+         ======================================== -->
+
+    <dialog id="guest-dialog" class="admin-dialog">
+
+        <form id="guest-form">
+
+            <div class="dialog-header">
+
+                <h2 id="guest-dialog-title">Legg til gjest</h2>
+
+                <button
+                    type="button"
+                    class="close-dialog"
+                    data-close="guest-dialog"
+                    aria-label="Lukk"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <input type="hidden" id="edit-guest-id">
+
+            <label for="edit-guest-name">Fullt navn</label>
+
+            <input
+                type="text"
+                id="edit-guest-name"
+                maxlength="150"
+                required
+            >
+
+            <label for="edit-guest-status">Status</label>
+
+            <select id="edit-guest-status">
+
+                <option value="pending">Ikke svart</option>
+                <option value="both">Kommer begge dager</option>
+                <option value="saturday">Kommer kun lørdag</option>
+                <option value="declined">Kommer ikke</option>
+
+            </select>
+
+        <!-- AVKRYSNING AV MATHENSYN -->
+        <fieldset class="edit-dietary-fieldset">
+
+            <legend>Allergier og mathensyn</legend>
+
+            <div
+                id="edit-dietary-options"
+                class="dietary-options"
+            ></div>
+
+        </fieldset>
+
+        <!-- UTYPENDE INFORMASJON -->
+        <label for="edit-guest-dietary">
+            Annet / utdypende informasjon
+        </label>
+
+                    <textarea
+                        id="edit-guest-dietary"
+                        rows="4"
+                        maxlength="500"
+                    ></textarea>
+
+                    <p id="guest-form-error" class="error-message" role="alert" hidden></p>
+
+                    <div class="dialog-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-close="guest-dialog"
+                        >
+                            Avbryt
+                        </button>
+
+                        <button type="submit" class="primary-button">
+                            Lagre
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+
+    <!-- ========================================
+         9. BEKREFTELSE VED SLETTING / NULLSTILLING
+         ======================================== -->
+
+    <dialog id="confirm-dialog" class="admin-dialog">
+
+        <h2 id="confirm-title"></h2>
+
+        <p id="confirm-message"></p>
+
+        <div class="dialog-actions">
+
+            <button
+                class="secondary-button"
+                data-close="confirm-dialog"
+            >
+                Avbryt
+            </button>
+
+            <button id="confirm-action" class="danger-button">
+                Bekreft
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ========================================
+         10. IMPORT AV GJESTELISTE
+         ======================================== -->
+
+    <dialog id="import-dialog" class="admin-dialog import-dialog">
+
+        <div class="dialog-header">
+
+            <h2>Importer gjesteliste</h2>
+
+            <button
+                class="close-dialog"
+                data-close="import-dialog"
+                aria-label="Lukk"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <p id="import-description"></p>
+
+        <div id="import-preview" class="import-preview"></div>
+
+        <p id="import-error" class="error-message" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+
+            <button
+                class="secondary-button"
+                data-close="import-dialog"
+            >
+                Avbryt
+            </button>
+
+            <button id="confirm-import-button" class="primary-button">
+                Importer gjester
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ========================================
+         11. VARSLER OG LASTING
+         ======================================== -->
+
+    <div id="notification" class="notification" role="status" hidden></div>
+
+    <div id="loading-overlay" class="loading-overlay">
+
+        <div class="loading-spinner"></div>
+
+        <p>Laster...</p>
+
+    </div>
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- EXCEL-BIBLIOTEK -->
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

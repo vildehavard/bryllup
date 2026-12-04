@@ -1,0 +1,149 @@
+
+
+
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+
+    <!-- ========================================
+         GRUNNLEGGENDE INNSTILLINGER
+    ========================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Ber søkemotorer om å ikke indeksere nettsiden -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Vilde & Håvard</title>
+
+
+    <!-- ========================================
+         SKRIFTTYPER
+    ========================================= -->
+
+    <!-- Importerer de originale skrifttypene, inkludert kursiv -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+    <!-- Kobler til mobilversjonens CSS -->
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         NAVIGASJON
+    ========================================= -->
+
+    <nav class="navigation">
+
+        <a href="#hjem">Hjem</a>
+        <a href="#informasjon">Informasjon</a>
+        <a href="#program">Program</a>
+        <a href="../MEME/index.html">YODA?</a>
+
+    </nav>
+
+
+    <!-- ========================================
+         ØVRE FORSIDE
+         Elementer som skal forsvinne ved scrolling
+    ========================================= -->
+
+    <header class="hero" id="hjem">
+
+        <!-- Øvre eukalyptusillustrasjon -->
+        <img class="botanical-top"
+             src="../ASSETS/Images/botanical-top.png"
+             alt="">
+
+        <!-- Introduksjonstekst i kursiv -->
+        <p class="intro">Vi skal gifte oss</p>
+
+    </header>
+
+
+    <!-- ========================================
+         STICKY OVERSKRIFT
+         Elementer som skal bli værende ved scrolling
+    ========================================= -->
+
+    <div class="sticky-header">
+
+        <!-- Span gjør det mulig å gi &-tegnet en egen farge -->
+        <h1 class="names">Vilde <span>&amp;</span> Håvard</h1>
+
+        <!-- Bryllupsdato og sted på samme linje -->
+        <p class="wedding-details">3. JULI 2027 · LÆRDAL</p>
+
+        <!-- Nedre eukalyptusillustrasjon -->
+        <div class="botanical-bottom-wrapper">
+
+            <img class="botanical-bottom"
+                 src="../ASSETS/Images/botanical-bottom.png"
+                 alt="">
+
+        </div>
+
+        <!-- RSVP-knapp under illustrasjonen -->
+        <a class="hero-rsvp" href="../RSVP/index.html">Svar på invitasjonen</a>
+
+    </div>
+
+
+    <!-- ========================================
+         HOVEDINNHOLD
+    ========================================= -->
+
+    <main>
+
+        <!-- Velkomsttekst -->
+        <section id="informasjon">
+
+            <p>Vi gleder oss til å feire dagen sammen med dere!</p>
+
+            <p><strong>Mer info kommer.</strong></p>
+
+        </section>
+
+        <!-- Informasjon om bryllupsprogrammet -->
+        <section id="program">
+
+            <h2>Program</h2>
+            <p>Mer informasjon kommer.</p>
+
+        </section>
+
+        <!-- Informasjon om overnatting -->
+        <section id="overnatting">
+
+            <h2>Overnatting</h2>
+            <p>Mer informasjon kommer.</p>
+
+        </section>
+
+        <!-- Påmelding til bryllupet -->
+        <section id="rsvp">
+
+            <h2>Svar på invitasjonen</h2>
+            <p>Her kommer RSVP.</p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>

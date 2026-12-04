@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RSVP | Vilde & Håvard</title>
+
+    <!-- Skrifttyper -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGASJON -->
+    <nav class="navigation">
+        <a href="../index.html">← Tilbake til forsiden</a>
+    </nav>
+
+    <main class="rsvp-container">
+
+        <!-- OVERSKRIFT -->
+        <header class="rsvp-header">
+
+            <img
+                src="../ASSETS/Images/botanical-top.png"
+                class="botanical-top"
+                alt=""
+            >
+
+            <h1>Vilde & Håvard</h1>
+
+            <p class="wedding-date">3. juli 2027</p>
+
+            <h2>Kommer du?</h2>
+
+            <p class="intro">
+                Vi gleder oss til å feire sammen med dere!
+                Fyll ut skjemaet nedenfor for å gi oss ditt svar.
+                Du kan også svare på vegne av flere inviterte.
+            </p>
+
+        </header>
+
+
+        <!-- RSVP-SKJEMA -->
+        <form id="rsvp-form">
+
+            <!-- Gjestekort opprettes av JavaScript -->
+            <div id="guest-list"></div>
+
+            <!-- Legg til flere gjester -->
+            <button
+                type="button"
+                id="add-guest"
+                class="secondary-button"
+            >
+                + Legg til en gjest
+            </button>
+
+
+            <!-- FELLES MELDING -->
+            <section class="form-card">
+
+                <label for="message">
+                    En melding til brudeparet
+                </label>
+
+                <p class="field-description">
+                    Valgfritt
+                </p>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Er det noe dere ønsker å fortelle oss?"
+                ></textarea>
+
+            </section>
+
+
+            <!-- OPPSUMMERING -->
+            <section class="form-card summary-card">
+
+                <h2>Oppsummering</h2>
+
+                <div id="response-summary"></div>
+
+            </section>
+
+
+            <!-- FEILMELDINGER -->
+            <div
+                id="form-error"
+                class="form-error"
+                role="alert"
+                hidden
+            ></div>
+
+
+            <!-- SEND SVAR -->
+            <button
+                type="submit"
+                id="submit-button"
+                class="primary-button"
+            >
+                Send svar
+            </button>
+
+        </form>
+
+
+        <!-- BEKREFTELSE ETTER INNSENDING -->
+        <section id="confirmation" hidden>
+
+            <div class="confirmation-icon">✓</div>
+
+            <h2 id="confirmation-title">
+                Takk for svaret!
+            </h2>
+
+            <p id="confirmation-message"></p>
+
+            <div
+                id="confirmation-summary"
+                class="form-card"
+            ></div>
+
+            <p class="confirmation-info">
+                Dersom du ønsker å endre svaret ditt,
+                kan du ta kontakt med brudeparet.
+            </p>
+
+            <a
+                href="../index.html"
+                class="primary-button"
+            >
+                Tilbake til forsiden
+            </a>
+
+        </section>
+
+
+        <!-- BOTANISK DEKORASJON -->
+        <footer class="rsvp-footer">
+
+            <img
+                src="../ASSETS/Images/botanical-bottom.png"
+                class="botanical-bottom"
+                alt=""
+            >
+
+        </footer>
+
+    </main>
+
+
+    <!-- MAL FOR INDIVIDUELLE GJESTEKORT -->
+    <template id="guest-template">
+
+        <section class="form-card guest-card">
+
+            <div class="guest-card-header">
+
+                <h2 class="guest-title">Ditt svar</h2>
+
+                <button
+                    type="button"
+                    class="remove-guest"
+                    hidden
+                >
+                    Fjern
+                </button>
+
+            </div>
+
+
+            <!-- NAVN -->
+            <label class="name-label">
+                Fullt navn
+            </label>
+
+            <input
+                type="text"
+                class="guest-name"
+                placeholder="Fornavn og etternavn"
+                autocomplete="off"
+                maxlength="150"
+                required
+            >
+
+
+            <!-- SVARALTERNATIVER -->
+            <fieldset class="attendance-options">
+
+                <legend>Hvilke dager?</legend>
+
+                <label class="radio-option">
+
+                    <input
+                        type="radio"
+                        value="both"
+                        required
+                    >
+
+                    <span>
+                        <strong>Begge dager</strong>
+                        <small>
+                            Grilling på fredag og bryllup på lørdag
+                        </small>
+                    </span>
+
+                </label>
+
+
+                <label class="radio-option">
+
+                    <input
+                        type="radio"
+                        value="saturday"
+                    >
+
+                    <span>
+                        <strong>Kun lørdag</strong>
+                        <small>
+                            Bryllup
+                        </small>
+                    </span>
+
+                </label>
+
+
+                <label class="radio-option">
+
+                    <input
+                        type="radio"
+                        value="declined"
+                    >
+
+                    <span>
+                        <strong>Kan dessverre ikke komme</strong>
+                    </span>
+
+                </label>
+
+            </fieldset>
+
+
+            <!-- ALLERGIER OG MATHENSYN -->
+            
+<!-- ALLERGIER OG MATHENSYN -->
+<div class="dietary-section" hidden>
+
+    <h3>Allergier og mathensyn</h3>
+
+    <p class="field-description">
+        Huk av det som gjelder for deg.
+    </p>
+
+    <!-- AVKRYSNINGSBOKSER -->
+    <div class="dietary-options">
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="gluten">
+            <span>Gluten</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="melkeprotein">
+            <span>Melkeprotein</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="laktose">
+            <span>Laktose</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="egg">
+            <span>Egg</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="notter">
+            <span>Nøtter</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="peanotter">
+            <span>Peanøtter</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="fisk">
+            <span>Fisk</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="skalldyr">
+            <span>Skalldyr</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="soya">
+            <span>Soya</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="sesam">
+            <span>Sesam</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="vegetar">
+            <span>Vegetar</span>
+        </label>
+
+        <label class="checkbox-option">
+            <input type="checkbox" value="vegan">
+            <span>Vegan</span>
+        </label>
+
+    </div>
+
+    <!-- ANDRE ALLERGIER OG MATHENSYN -->
+    <label class="dietary-label">
+        Annet / utdypende informasjon
+    </label>
+
+    <p class="field-description">
+        Valgfritt
+    </p>
+
+    <textarea
+        class="guest-dietary"
+        rows="3"
+        maxlength="500"
+        placeholder="Spesifiser andre allergier, mathensyn eller utdypende informasjon."
+    ></textarea>
+
+</div>
+
+
+        </section>
+
+    </template>
+
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

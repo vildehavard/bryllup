@@ -1,0 +1,1254 @@
+
+/* ========================================
+   1. FARGER OG GRUNNINNSTILLINGER
+   ======================================== */
+
+:root {
+    --background: #ebe7e2;
+    --card-background: #f7f5f1;
+    --text: #3f493f;
+    --navigation: #596859;
+    --accent: #7d907b;
+    --border: #d4d9d0;
+    --muted: #777e75;
+
+    --success: #52734d;
+    --success-background: #e1ebdd;
+
+    --warning: #94783d;
+    --warning-background: #f3ead5;
+
+    --error: #a34444;
+    --error-background: #f4e5e5;
+
+    --heading-font: 'Cormorant Garamond', serif;
+    --body-font: 'Montserrat', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2 {
+    font-family: var(--heading-font);
+    font-weight: 600;
+}
+
+a {
+    color: inherit;
+}
+
+
+/* ========================================
+   2. KNAPPER
+   ======================================== */
+
+.primary-button,
+.secondary-button,
+.danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s,
+                border-color 0.2s;
+}
+
+.primary-button {
+    background: var(--navigation);
+    color: white;
+    border: 1px solid var(--navigation);
+}
+
+.primary-button:hover {
+    background: #485748;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--navigation);
+    border: 1px solid var(--accent);
+}
+
+.secondary-button:hover {
+    background: #e1e6dd;
+}
+
+.danger-button {
+    background: var(--error);
+    color: white;
+    border: 1px solid var(--error);
+}
+
+.danger-button:hover {
+    background: #873636;
+}
+
+
+/* ========================================
+   3. INPUTFELT
+   ======================================== */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #7d907b20;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #999e97;
+}
+
+textarea {
+    resize: vertical;
+}
+
+label,
+legend {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   4. INNLOGGING
+   ======================================== */
+
+.login-section {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px #3f493f0a;
+}
+
+.login-decoration {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 46px;
+    line-height: 1.1;
+    margin: 10px 0;
+}
+
+.login-card h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#login-form input {
+    margin-bottom: 10px;
+}
+
+#login-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+}
+
+
+/* ========================================
+   5. NAVIGASJON
+   ======================================== */
+
+.admin-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--navigation);
+    color: white;
+    padding: 14px 35px;
+}
+
+.admin-brand {
+    font-family: var(--heading-font);
+    font-size: 29px;
+    line-height: 1.1;
+}
+
+.admin-brand span {
+    display: block;
+    font-family: var(--body-font);
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+.navigation-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navigation-actions a {
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.navigation-actions a:hover {
+    text-decoration: underline;
+}
+
+.logout-button {
+    padding: 8px 14px;
+    background: transparent;
+    color: white;
+    border: 1px solid #ffffff60;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.logout-button:hover {
+    background: #ffffff20;
+}
+
+
+/* ========================================
+   6. DASHBOARD
+   ======================================== */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 35px;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* ========================================
+   7. STATISTIKKORT
+   ======================================== */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.stat-label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+#count-friday,
+#count-saturday {
+    color: var(--success);
+}
+
+#count-declined {
+    color: var(--error);
+}
+
+#count-pending {
+    color: var(--warning);
+}
+
+
+/* ========================================
+   8. SVARPROSENT
+   ======================================== */
+
+.progress-card {
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+#response-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--border);
+}
+
+#response-progress::-webkit-progress-bar {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+#response-progress::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width 0.4s;
+}
+
+#response-progress::-moz-progress-bar {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+#response-count {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 10px 0 0;
+}
+
+
+/* ========================================
+   9. FANER
+   ======================================== */
+
+.dashboard-tabs {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+.tab-button {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 4px;
+    white-space: nowrap;
+}
+
+.tab-button:hover {
+    color: var(--text);
+}
+
+.tab-button.active {
+    color: var(--navigation);
+    border-bottom-color: var(--navigation);
+    font-weight: 600;
+}
+
+
+/* ========================================
+   10. SØK, FILTRERING OG HANDLINGER
+   ======================================== */
+
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filter-controls,
+.table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#guest-search {
+    width: 230px;
+}
+
+#status-filter {
+    width: 180px;
+}
+
+.result-count {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+
+/* ========================================
+   11. TABELLER
+   ======================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    vertical-align: middle;
+}
+
+th {
+    background: #e1e6dd;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background: #ffffff45;
+}
+
+tbody tr:hover {
+    background: #e1e6dd80;
+}
+
+#guest-table {
+    min-width: 900px;
+}
+
+.guest-name-cell {
+    font-weight: 600;
+}
+
+.empty-state {
+    padding: 35px;
+    color: var(--muted);
+    text-align: center;
+    font-style: italic;
+}
+
+
+/* ========================================
+   12. STATUSMARKERINGER
+   ======================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.status-both,
+.status-saturday {
+    color: var(--success);
+    background: var(--success-background);
+}
+
+.status-pending {
+    color: var(--warning);
+    background: var(--warning-background);
+}
+
+.status-declined {
+    color: var(--error);
+    background: var(--error-background);
+}
+
+.attendance-yes {
+    color: var(--success);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.attendance-no {
+    color: #b0b5ac;
+}
+
+.attendance-pending {
+    color: var(--warning);
+}
+
+
+/* ========================================
+   13. HANDLINGER I GJESTETABELLEN
+   ======================================== */
+
+.row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.action-button {
+    background: transparent;
+    color: var(--navigation);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 10px;
+}
+
+.action-button:hover {
+    background: #e1e6dd;
+    border-color: var(--accent);
+}
+
+.action-button.delete {
+    color: var(--error);
+}
+
+.action-button.delete:hover {
+    background: var(--error-background);
+    border-color: var(--error);
+}
+
+
+/* ========================================
+   14. ALLERGIER OG MATHENSYN
+   ======================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.section-heading p,
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.dietary-statistics {
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.dietary-statistics h3,
+.dietary-filter h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.dietary-statistics .table-wrapper {
+    margin-top: 20px;
+}
+
+.dietary-statistics-table th:not(:first-child),
+.dietary-statistics-table td:not(:first-child) {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.dietary-statistics-table td:last-child {
+    font-weight: 600;
+}
+
+.dietary-statistics-table tbody tr {
+    cursor: pointer;
+}
+
+.dietary-statistics-table tbody tr.selected {
+    background: #dce5d8;
+}
+
+.dietary-statistics-table tbody tr.selected td:first-child {
+    font-weight: 600;
+}
+
+.dietary-statistics-table .zero-count {
+    color: #a4a9a0;
+    font-weight: 400;
+}
+
+.dietary-category-button {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: inherit;
+    text-align: left;
+    padding: 0;
+}
+
+.dietary-category-button:hover {
+    text-decoration: underline;
+}
+
+.dietary-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.dietary-filter h3 {
+    margin: 0;
+}
+
+.dietary-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.dietary-tag {
+    display: inline-block;
+    background: #e1e6dd;
+    color: var(--navigation);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 10px;
+}
+
+.dietary-details {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 7px;
+}
+
+
+/* ========================================
+   15. MELDINGER TIL BRUDEPARET
+   ======================================== */
+
+.messages-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.message-card {
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.message-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.message-sender {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.message-date {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.message-text {
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   16. DIALOGBOKSER
+   ======================================== */
+
+.admin-dialog {
+    width: calc(100% - 30px);
+    max-width: 520px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 28px;
+    background: var(--card-background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 15px 50px #00000020;
+}
+
+.admin-dialog::backdrop {
+    background: #26302680;
+    backdrop-filter: blur(3px);
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-dialog h2 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.dialog-header h2 {
+    margin: 0;
+}
+
+.close-dialog {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 26px;
+    line-height: 1;
+    padding: 5px;
+}
+
+.close-dialog:hover {
+    color: var(--text);
+}
+
+#guest-form > label {
+    display: block;
+    margin: 15px 0 7px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+#confirm-dialog {
+    max-width: 420px;
+}
+
+#confirm-message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   17. REDIGERING AV MATHENSYN
+   ======================================== */
+
+.edit-dietary-fieldset {
+    border: none;
+    padding: 0;
+    margin: 20px 0;
+    min-width: 0;
+}
+
+.edit-dietary-fieldset legend {
+    margin-bottom: 10px;
+}
+
+.dietary-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.checkbox-option:hover {
+    border-color: var(--accent);
+}
+
+.checkbox-option:has(input:checked) {
+    background: #e5ebe2;
+    border-color: var(--accent);
+}
+
+.checkbox-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--navigation);
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   18. IMPORT AV GJESTELISTE
+   ======================================== */
+
+.import-dialog {
+    max-width: 650px;
+}
+
+.import-preview {
+    max-height: 350px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 15px;
+}
+
+.import-preview-row {
+    padding: 9px 5px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.import-preview-row:last-child {
+    border-bottom: none;
+}
+
+.import-duplicate {
+    color: var(--warning);
+}
+
+.import-valid {
+    color: var(--success);
+}
+
+.import-invalid {
+    color: var(--error);
+}
+
+
+/* ========================================
+   19. FEILMELDINGER
+   ======================================== */
+
+.error-message {
+    background: var(--error-background);
+    color: var(--error);
+    border: 1px solid #dfbaba;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   20. VARSLER
+   ======================================== */
+
+.notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 500;
+    max-width: calc(100% - 50px);
+    background: var(--navigation);
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px #00000020;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.notification.error {
+    background: var(--error);
+}
+
+.notification.success {
+    background: var(--success);
+}
+
+
+/* ========================================
+   21. LASTEINDIKATOR
+   ======================================== */
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ebe7e2e8;
+}
+
+.loading-spinner {
+    width: 35px;
+    height: 35px;
+    border: 3px solid var(--border);
+    border-top-color: var(--navigation);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-overlay p {
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   22. TILPASNING TIL NETTBRETT
+   ======================================== */
+
+@media (max-width: 1100px) {
+
+    .statistics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dashboard-container {
+        padding: 25px;
+    }
+
+}
+
+
+/* ========================================
+   23. TILPASNING TIL MOBIL
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .admin-navigation {
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    .admin-brand {
+        font-size: 24px;
+    }
+
+    .admin-brand span {
+        font-size: 9px;
+    }
+
+    .navigation-actions {
+        gap: 10px;
+    }
+
+    .navigation-actions a {
+        font-size: 10px;
+    }
+
+    .dashboard-container {
+        padding: 20px 15px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-header h1 {
+        font-size: 36px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card strong {
+        font-size: 28px;
+    }
+
+    .stat-label {
+        font-size: 10px;
+    }
+
+    .dashboard-tabs {
+        gap: 15px;
+    }
+
+    .tab-button {
+        font-size: 11px;
+    }
+
+    .filter-controls,
+    .table-actions {
+        width: 100%;
+    }
+
+    #guest-search,
+    #status-filter {
+        width: 100%;
+    }
+
+    .table-actions button {
+        flex: 1;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .dietary-statistics {
+        padding: 15px;
+    }
+
+    .dietary-statistics-table th,
+    .dietary-statistics-table td {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+
+    .messages-list {
+        grid-template-columns: 1fr;
+    }
+
+    .message-card {
+        padding: 18px;
+    }
+
+    .admin-dialog {
+        padding: 20px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    /* Hindrer automatisk zoom på iPhone */
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    .notification {
+        bottom: 15px;
+        right: 15px;
+        left: 15px;
+        max-width: none;
+    }
+
+}
+
+
+/* ========================================
+   24. EKSTRA SMÅ MOBILSKJERMER
+   ======================================== */
+
+@media (max-width: 380px) {
+
+    .checkbox-option {
+        font-size: 11px;
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .navigation-actions {
+        gap: 7px;
+    }
+
+    .admin-brand {
+        font-size: 21px;
+    }
+
+}
+
+
+/* ========================================
+   25. TILGJENGELIGHET
+   ======================================== */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+    .loading-spinner {
+        animation: none;
+    }
+
+}
