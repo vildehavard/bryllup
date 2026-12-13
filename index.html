@@ -1,54 +1,155 @@
-
 <!DOCTYPE html>
-<html lang="no">
-
+<html lang="nn">
 <head>
-
-    <!-- Tegnkoding som støtter norske bokstaver -->
     <meta charset="UTF-8">
-
-    <!-- Tilpasser nettsidens visningsområde til enheten -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Tittel som vises i nettleserfanen -->
-    <title>Vilde & Håvard</title>
+    <title>Praktisk informasjon | Vilde & Håvard</title>
 
-
-    <!-- ========================================
-         AUTOMATISK VALG AV NETTSIDEVERSJON
-    ========================================= -->
-
-    <script>
-
-        // Undersøker om nettleseren identifiserer
-        // enheten som en mobiltelefon eller et nettbrett
-        const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
-
-        // Sender mobile enheter til mobilversjonen
-        if (isMobile) {
-            window.location.replace("./MOBIL/index.html");
-        }
-
-        // Sender øvrige enheter til desktopversjonen
-        else {
-            window.location.replace("./DESKTOP/index.html");
-        }
-
-        // replace() erstatter den nåværende siden i nettleserhistorikken.
-        // Dette hindrer at tilbakeknappen sender brukeren tilbake
-        // til siden som automatisk videresender dem.
-
-    </script>
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="info-side">
 
-    <!-- Denne siden har ikke noe synlig innhold.
-         Den brukes kun til å velge riktig nettsideversjon. -->
+    <main class="overnatting-container">
 
-</body>
+        <p class="overnatting-intro">Vilde & Håvard</p>
 
-</html>
+       
+<h1>Praktisk informasjon</h1>
+
+<section class="info-seksjon">
+    <h2>Kontaktpersonar på dagen</h2>
+
+    <p>
+        På sjølve bryllaupsdagen legg vi frå oss telefonane for å
+        nyte dagen til fulle. Dersom de blir forseinka, lurer på
+        noko praktisk eller treng hjelp undervegs, kan de ta kontakt
+        med ein av våre fantastiske medhjelparar:
+    </p>
+
+    <div class="kontaktliste">
+        <p><strong>Thea Nesgård</strong> – tlf. [telefonnummer]</p>
+        <p><strong>Renate Zeiler</strong> – tlf. [telefonnummer]</p>
+        <p><strong>Erik Bergstrøm</strong> – tlf. [telefonnummer]</p>
+        <p><strong>Hanne Nygård</strong> – tlf. [telefonnummer]</p>
+        <p>
+            <strong>Stian Vatlestad</strong> – tlf. [telefonnummer]
+            <br>
+            <span class="info-merknad">
+                Kan òg kontaktast i forkant dersom du ønskjer å
+                halde tale eller ha eit innslag under middagen.
+            </span>
+        </p>
+    </div>
+
+    <p>
+        Dei hjelper dykk gladeleg med stort og smått gjennom heile dagen!
+    </p>
+</section>
+
+<section class="info-seksjon">
+    <h2>Ankomst og parkering</h2>
+
+            <p class="info-tekst">
+                Vigsla og feiringa finn stad på Kapteinsgarden i Lærdal. Adressa dit er Øvre-Ljøsneveg 40. 
+            </p>
+
+
+            <p class="info-tekst">
+                Kjem du med bil og ønskjer å parkere på staden, ber vi deg følgje grusvegen til høgre rundt muren og parkere på baksida av tunet. Vert du sleppt av, kan du gå rett inn porten på framsida av tunet.
+            </p>
+
+</section>
+
+
+<section class="info-seksjon">
+    <h2>Talar og innslag</h2>
+
+    <p>
+        Vi gler oss stort til å feire dagen saman med dykk, og set
+        veldig stor pris på om nokon ønskjer å bidra med ein tale,
+        ein song eller eit anna lite innslag under middagen.
+    </p>
+
+    <p>
+        Kveldens toastmaster er Stian Vatlestad, som skal syte for
+        god stemning og flyt gjennom middagen. Dersom du har lyst
+        til å seie nokre ord eller har planar om eit innslag, ber
+        vi deg ta kontakt med han på telefon
+        <a href="tel:[telefonnummer]" class="info-lenke">[telefonnummer]</a>
+        eller e-post
+        <a href="mailto:[e-postadresse]" class="info-lenke">[e-postadresse]</a>
+        innan 20. juni.
+    </p>
+
+    <p>
+        Gi gjerne eit lite hint om kva innslaget går ut på og
+        omtrent kor lang tid det vil ta, slik at kjøkenet og
+        programmet kan planleggjast best mogleg. Har du behov for
+        prosjektor, lyd eller anna teknisk utstyr, er det òg supert
+        om du nemner dette i same slengen!
+    </p>
+</section>
+
+
+<section class="info-seksjon">
+    <h2>Kleskode: Sommarleg festantrekk</h2>
+
+    <p>
+        Vi ønskjer at alle pyntar seg til fest! For oss tyder dette
+        dress, finkjole eller ein pen buksedress.
+    </p>
+
+    <p>
+        Sidan feiringa kjem til å gå føre seg utandørs og i telt,
+        med tidvis underlag av gras og grus, rår vi dykk til å
+        velje godt fottøy og unngå smale stiletthælar.
+    </p>
+
+    <p>
+        Sommarkveldane i Lærdal kan òg bli litt kjølige når sola
+        går ned, så ta gjerne med ein varm genser, eit sjal eller
+        ein jakke til utover kvelden!
+    </p>
+</section>
+
+
+<section class="info-seksjon">
+    <h2>Gåveønske</h2>
+
+    <p>
+        Det aller viktigaste for oss er at de tek turen og blir
+        med på å feire denne dagen saman med oss!
+    </p>
+
+    <p>
+        Dersom de likevel ønskjer å gi oss ei gåve, set vi utruleg
+        stor pris på eit bidrag til bryllaupsreisa vår. Vi har òg
+        oppretta ei ønskeliste som de finn
+        <a href="[lenke til ønskeliste]" class="info-lenke">her</a>.
+    </p>
+</section>
+
+
+<section class="info-seksjon">
+    <h2>Transport heim</h2>
+
+    <p>
+        For at alle skal kome seg trygt og enkelt heim att etter
+        festen, set vi opp taxi som køyrer i skytteltrafikk
+        nedover mot Øyri fram til klokka 02.00.
+    </p>
+
+    <p>
+        Har du tenkt å halde det gåande endå lenger utover natta,
+        må du ordne skyss heim på eiga hand!
+    </p>
+</section>
+
+
+<a href="/" class="tilbake-knapp">
+    Tilbake til forsiden
+</a>
 
 
