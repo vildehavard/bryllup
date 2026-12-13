@@ -44,9 +44,9 @@ const maxGuests = 20;
    ======================================== */
 
 const statusLabels = {
-    both: "Kommer begge dager",
-    saturday: "Kommer kun lørdag",
-    declined: "Kan dessverre ikke komme"
+    both: "Kjem begge dagar",
+    saturday: "Kjem kun laurdag",
+    declined: "Kan diverre ikkje komma"
 };
 
 // Visningsnavn for allergier og mathensyn
@@ -351,8 +351,7 @@ if (guest.status !== "declined") {
         empty.className = "summary-empty";
 
         empty.textContent =
-            "Svarene dine vil vises her etter hvert som du fyller ut skjemaet.";
-
+            "Svara dine vil visast her etter kvart som du fyllar ut skjemaet.";
         container.appendChild(empty);
 
     }
@@ -630,20 +629,20 @@ function showConfirmation(guests, message) {
     if (attending.length === 0) {
 
         confirmationMessage.textContent =
-            "Så synd at det ikke passer. " +
+            "Så synd at det ikkje passar. " +
             "Tusen takk for at du ga oss beskjed.";
 
     } else if (guests.length === 1) {
 
         confirmationMessage.textContent =
             "Svaret ditt er registrert. " +
-            "Vi gleder oss til å feire sammen med deg!";
+            "Me gledar oss til å feira saman med deg!";
 
     } else {
 
         confirmationMessage.textContent =
-            "Svarene deres er registrert. " +
-            "Vi gleder oss til feiringen!";
+            "Svarene dikkas er registrert. " +
+            "Me gledar oss til feiringa!";
 
     }
 

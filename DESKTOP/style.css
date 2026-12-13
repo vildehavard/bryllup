@@ -1,0 +1,498 @@
+/* ============================================================
+   1 – DESIGNINNSTILLINGER
+       UTSEENDET PÅ NETTSIDEN
+============================================================ */
+
+:root {
+
+    /* ========================================
+       FARGER
+    ========================================= */
+
+    --background: #ebe7e2;
+    --text-color: #3f493f;
+    --nav-color: #596859;
+    --accent-color: #7d907b;
+
+
+    /* ========================================
+       SKRIFTTYPER
+    ========================================= */
+
+    --heading-font: "Cormorant Garamond", serif;
+    --body-font: "Montserrat", sans-serif;
+
+
+    /* ========================================
+       NAVIGASJONSMENY
+    ========================================= */
+
+    --nav-font-size: 14px;
+    --nav-letter-spacing: 1px;
+    --nav-gap: 40px;
+    --nav-padding: 20px;
+   
+    /* ========================================
+       ØVRE BLADER
+    ========================================= */
+
+    --top-leaves-min-width: 400px;
+    --top-leaves-responsive-width: 65vw;
+    --top-leaves-max-width: 1100px;
+
+
+    /* ========================================
+       VI SKAL GIFTE OSS
+    ========================================= */
+
+    --intro-min-size: 20px;
+    --intro-responsive-size: 2.2vw;
+    --intro-max-size: 38px;
+
+    /* Avstand fra øvre blader */
+    --intro-gap: 15px;
+
+
+    /* ========================================
+       VILDE & HÅVARD
+    ========================================= */
+
+    --names-min-size: 70px;
+    --names-responsive-size: 10vw;
+    --names-max-size: 170px;
+
+    /* Prosent av opprinnelig størrelse etter scroll */
+    --names-after-scroll: 50%;
+
+    /* Avstand mellom bokstavene */
+    --names-letter-spacing: 2px;
+
+    /* Linjehøyde før og etter scroll */
+    --names-line-height-before: 1.1;
+    --names-line-height-after: 0.9;
+
+    /* Avstand over navnene */
+    --names-gap-before: 0px;
+    --names-gap-after: 1px;
+
+
+    /* ========================================
+       DATO OG STED
+    ========================================= */
+
+    --date-min-size: 12px;
+    --date-responsive-size: 1.2vw;
+    --date-max-size: 22px;
+
+    /* Prosent av opprinnelig størrelse etter scroll */
+    --date-after-scroll: 85%;
+
+    /* Avstand mellom bokstavene */
+    --date-letter-spacing-before: 5px;
+    --date-letter-spacing-after: 2.5px;
+
+    /* Avstand mellom navnene og datoen */
+    --date-gap-before: 20px;
+    --date-gap-after: 0px;
+
+
+    /* ========================================
+       NEDRE BLADER
+    ========================================= */
+
+    --bottom-leaves-min-width: 400px;
+    --bottom-leaves-responsive-width: 65vw;
+    --bottom-leaves-max-width: 1100px;
+
+    /* Prosent av opprinnelig størrelse etter scroll */
+    --bottom-leaves-after-scroll: 40%;
+
+    /* Avstand mellom datoen og nedre blader */
+    --bottom-leaves-gap-before: 10px;
+    --bottom-leaves-gap-after: 0px;
+
+
+    /* ========================================
+       RSVP – SVAR PÅ INVITASJONEN
+    ========================================= */
+
+    --rsvp-font-size-before: 14px;
+    --rsvp-font-size-after: 14px;
+
+    --rsvp-letter-spacing: 2px;
+    --rsvp-border-width: 3px;
+
+    /* Luft inni knappen */
+    --rsvp-padding-vertical: 8px;
+    --rsvp-padding-horizontal: 18px;
+
+    /* Avstand mellom nedre blader og knappen */
+    --rsvp-gap-before: 30px;
+    --rsvp-gap-after: 5px;
+
+
+    /* ========================================
+       LUFT UNDER HELE OVERSKRIFTEN
+    ========================================= */
+
+    --header-padding-before: 20px;
+    --header-padding-after: 10px;
+
+
+    /* ========================================
+       SCROLLANIMASJONER
+    ========================================= */
+
+    /* Antall piksler før animasjonen er ferdig */
+    --scroll-distance: 300px;
+
+    /* Antall piksler før øvre blader er borte */
+    --leaf-fade-distance: 150px;
+
+    /* Antall piksler før introduksjonen er borte */
+    --intro-fade-distance: 180px;
+
+
+    /* ========================================
+       HOVEDINNHOLD
+    ========================================= */
+
+    --content-max-width: 900px;
+    --content-section-padding: 80px;
+
+    --content-heading-size: 42px;
+    --content-text-size: 20px;
+    --content-line-height: 1.5;
+
+}
+
+
+
+
+/* ============================================================
+   DEL 2 – TEKNISK KODE
+
+   DU TRENGER NORMALT IKKE ENDRE NOE UNDER DENNE LINJEN.
+   KODEN HENTER AUTOMATISK VERDIENE FRA DEL 1.
+============================================================ */
+
+
+/* ========================================
+   GRUNNLEGGENDE INNSTILLINGER
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-anchor: none;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text-color);
+    font-family: var(--heading-font);
+    text-align: center;
+}
+
+
+/* ========================================
+   NAVIGASJON
+======================================== */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: var(--nav-gap);
+    padding: var(--nav-padding);
+
+    background-color: var(--background);
+
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
+.navigation a {
+    color: var(--nav-color);
+    font-family: var(--body-font);
+
+    font-size: var(--nav-font-size);
+    letter-spacing: var(--nav-letter-spacing);
+
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   ØVRE FORSIDE
+======================================== */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 0 20px;
+}
+
+
+/* Øvre blader */
+
+.botanical-top {
+    display: block;
+
+    width: clamp(
+        var(--top-leaves-min-width),
+        var(--top-leaves-responsive-width),
+        var(--top-leaves-max-width)
+    );
+
+    max-width: 100%;
+    height: auto;
+
+    opacity: var(--top-opacity, 1);
+    pointer-events: none;
+}
+
+
+/* Vi skal gifte oss */
+
+.intro {
+    font-size: clamp(
+        var(--intro-min-size),
+        var(--intro-responsive-size),
+        var(--intro-max-size)
+    );
+
+    font-style: italic;
+    font-weight: 400;
+
+    margin: var(--intro-gap) 0 0;
+
+    opacity: var(--intro-opacity, 1);
+}
+
+
+/* ========================================
+   STICKY OVERSKRIFT
+======================================== */
+
+.sticky-header {
+    position: sticky;
+    top: var(--nav-height, 60px);
+
+    z-index: 100;
+    background-color: var(--background);
+
+    padding: 0 20px;
+    
+    padding-top: calc(
+        var(--names-gap-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--names-gap-after) *
+        var(--scroll-progress, 0)
+    );
+
+    padding-bottom: calc(
+        var(--header-padding-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--header-padding-after) *
+        var(--scroll-progress, 0)
+    );
+}
+
+
+/* ========================================
+   VILDE & HÅVARD
+======================================== */
+
+.names {
+    font-family: var(--heading-font);
+
+    font-size: calc(
+        clamp(
+            var(--names-min-size),
+            var(--names-responsive-size),
+            var(--names-max-size)
+        ) * var(--name-scale, 1)
+    );
+
+    font-weight: 400;
+    letter-spacing: var(--names-letter-spacing);
+
+    line-height: calc(
+        var(--names-line-height-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--names-line-height-after) *
+        var(--scroll-progress, 0)
+    );
+
+    margin: 0;
+    white-space: nowrap;
+}
+
+.names span {
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+
+/* ========================================
+   DATO OG STED
+======================================== */
+
+.wedding-details {
+    font-family: var(--body-font);
+
+    font-size: calc(
+        clamp(
+            var(--date-min-size),
+            var(--date-responsive-size),
+            var(--date-max-size)
+        ) * var(--date-scale, 1)
+    );
+
+    letter-spacing: calc(
+        var(--date-letter-spacing-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--date-letter-spacing-after) *
+        var(--scroll-progress, 0)
+    );
+
+    margin: 0;
+
+    margin-top: calc(
+        var(--date-gap-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--date-gap-after) *
+        var(--scroll-progress, 0)
+    );
+}
+
+
+/* ========================================
+   NEDRE BLADER
+======================================== */
+
+.botanical-bottom-wrapper {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+
+    margin-top: calc(
+        var(--bottom-leaves-gap-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--bottom-leaves-gap-after) *
+        var(--scroll-progress, 0)
+    );
+}
+
+.botanical-bottom {
+    display: block;
+
+    width: calc(
+        clamp(
+            var(--bottom-leaves-min-width),
+            var(--bottom-leaves-responsive-width),
+            var(--bottom-leaves-max-width)
+        ) * var(--leaf-scale, 1)
+    );
+
+    max-width: 100%;
+    height: auto;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   RSVP-KNAPP
+======================================== */
+
+.hero-rsvp {
+    display: inline-block;
+
+    color: var(--accent-color);
+    font-family: var(--body-font);
+
+    font-size: calc(
+        var(--rsvp-font-size-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--rsvp-font-size-after) *
+        var(--scroll-progress, 0)
+    );
+
+    letter-spacing: var(--rsvp-letter-spacing);
+
+    text-transform: uppercase;
+    text-decoration: none;
+
+    border: var(--rsvp-border-width)
+            solid var(--accent-color);
+
+    padding:
+        var(--rsvp-padding-vertical)
+        var(--rsvp-padding-horizontal);
+
+    margin-top: calc(
+        var(--rsvp-gap-before) *
+        (1 - var(--scroll-progress, 0))
+        +
+        var(--rsvp-gap-after) *
+        var(--scroll-progress, 0)
+    );
+}
+
+
+/* ========================================
+   HOVEDINNHOLD
+======================================== */
+
+main {
+    min-height: calc(100vh + var(--scroll-distance));
+}
+
+main section {
+    max-width: var(--content-max-width);
+
+    margin: 0 auto;
+
+    padding:
+        var(--content-section-padding)
+        30px;
+
+    scroll-margin-top: var(--header-height, 300px);
+}
+
+main h2 {
+    font-size: var(--content-heading-size);
+    font-weight: 400;
+
+    margin: 0 0 25px;
+}
+
+main p {
+    font-size: var(--content-text-size);
+    line-height: var(--content-line-height);
+}
+
+main img {
+    max-width: 100%;
+    height: auto;
+}

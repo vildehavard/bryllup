@@ -183,11 +183,19 @@ body {
    7. HOVEDINNHOLD
 ========================================= */
 
+.dagsprogram {
+    display: block;
+    width: 70%;
+    max-width: 450px;
+    height: auto;
+    margin: 0px auto 15px;
+}
+
 /* Sentrerer innholdet og gir luft mellom seksjonene */
 main section {
     max-width: 700px;
     margin: 0 auto;
-    padding: 80px 30px;
+    padding: 10px 30px;
     text-align: center;
 
     /* Hindrer at seksjoner havner bak sticky-overskriften */
