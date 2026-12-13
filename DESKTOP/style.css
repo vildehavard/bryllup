@@ -62,7 +62,7 @@
     --names-max-size: 170px;
 
     /* Prosent av opprinnelig størrelse etter scroll */
-    --names-after-scroll: 50%;
+    --names-after-scroll: 30%;
 
     /* Avstand mellom bokstavene */
     --names-letter-spacing: 2px;
@@ -85,7 +85,7 @@
     --date-max-size: 22px;
 
     /* Prosent av opprinnelig størrelse etter scroll */
-    --date-after-scroll: 85%;
+    --date-after-scroll: 70%;
 
     /* Avstand mellom bokstavene */
     --date-letter-spacing-before: 5px;
@@ -105,7 +105,7 @@
     --bottom-leaves-max-width: 1100px;
 
     /* Prosent av opprinnelig størrelse etter scroll */
-    --bottom-leaves-after-scroll: 40%;
+    --bottom-leaves-after-scroll: 30%;
 
     /* Avstand mellom datoen og nedre blader */
     --bottom-leaves-gap-before: 10px;
@@ -157,8 +157,18 @@
        HOVEDINNHOLD
     ========================================= */
 
+    /* ===== Program og Dagsprogram================= */
+
+.dagsprogram {
+    display: block;
+    width: 50%;
+    max-width: 450px;
+    height: auto;
+    margin: -70px auto 20px;
+}
+
     --content-max-width: 900px;
-    --content-section-padding: 80px;
+    --content-section-padding: 40px;
 
     --content-heading-size: 42px;
     --content-text-size: 20px;
@@ -484,7 +494,7 @@ main h2 {
     font-size: var(--content-heading-size);
     font-weight: 400;
 
-    margin: 0 0 25px;
+    margin: 0 0 30px;
 }
 
 main p {
