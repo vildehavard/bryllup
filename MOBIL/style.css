@@ -114,7 +114,7 @@ body {
     font-weight: 400;
     letter-spacing: 2px;
     line-height: 1.25;
-    margin-top: -20px;
+    margin-top: 0px;
     margin-bottom: -20px
 }
 
@@ -185,7 +185,7 @@ body {
 
 .dagsprogram {
     display: block;
-    width: 70%;
+    width: 60%;
     max-width: 450px;
     height: auto;
     margin: 0px auto 15px;

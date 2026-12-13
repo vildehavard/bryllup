@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+
+    <!-- Tegnkoding som støtter norske bokstaver -->
+    <meta charset="UTF-8">
+
+    <!-- Tilpasser nettsidens visningsområde til enheten -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tittel som vises i nettleserfanen -->
+    <title>Vilde & Håvard</title>
+
+
+    <!-- ========================================
+         AUTOMATISK VALG AV NETTSIDEVERSJON
+    ========================================= -->
+
+    <script>
+
+        // Undersøker om nettleseren identifiserer
+        // enheten som en mobiltelefon eller et nettbrett
+        const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+
+        // Sender mobile enheter til mobilversjonen
+        if (isMobile) {
+            window.location.replace("./MOBIL/index.html");
+        }
+
+        // Sender øvrige enheter til desktopversjonen
+        else {
+            window.location.replace("./DESKTOP/index.html");
+        }
+
+        // replace() erstatter den nåværende siden i nettleserhistorikken.
+        // Dette hindrer at tilbakeknappen sender brukeren tilbake
+        // til siden som automatisk videresender dem.
+
+    </script>
+
+</head>
+
+<body>
+
+    <!-- Denne siden har ikke noe synlig innhold.
+         Den brukes kun til å velge riktig nettsideversjon. -->
+
+</body>
+
+</html>
+
+
