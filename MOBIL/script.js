@@ -6,7 +6,13 @@
 // Henter den faste overskriften
 const stickyHeader = document.querySelector(".sticky-header");
 
-// Henter rot-elementet for å oppdatere CSS-variabler
+// Henter navigasjonsmenyen
+const navigation = document.querySelector(".navigation");
+
+// Henter beholderen med de øvre bladene
+const hero = document.querySelector(".hero");
+
+// Henter rot-elementet for CSS-variabler
 const root = document.documentElement;
 
 
@@ -36,7 +42,7 @@ const introFadeDistance = 80;
 
 function updateScroll() {
 
-    // Henter scrollposisjonen og unngår negative verdier
+    // Henter scrollposisjonen
     const scroll = Math.max(0, window.scrollY);
 
     // Beregner animasjonens fremdrift fra 0 til 1
@@ -64,7 +70,7 @@ function updateScroll() {
 
 
     // ====================================
-    // VI SKAL GIFTE OSS
+    // INTRODUKSJONSTEKST
     // ====================================
 
     // Reduserer synligheten gradvis
@@ -84,18 +90,22 @@ function updateScroll() {
 
 
     // ====================================
-    // BAKGRUNN OVER STICKY HEADER
+    // STICKY OVERSKRIFT
     // ====================================
 
     // Kontrollerer om overskriften har nådd stoppunktet
     const currentTop = stickyHeader.getBoundingClientRect().top;
-    const stickyTop = parseFloat(getComputedStyle(stickyHeader).top);
 
-    // Hindrer at innhold blir synlig over overskriften
+    const stickyTop = parseFloat(
+        getComputedStyle(stickyHeader).top
+    );
+
+    // Aktiverer utseendet etter scrolling
     stickyHeader.classList.toggle(
         "is-stuck",
         currentTop <= stickyTop + 0.5
     );
+
 }
 
 
@@ -112,38 +122,60 @@ window.addEventListener("scroll", () => {
     if (!ticking) {
 
         requestAnimationFrame(() => {
+
             updateScroll();
+
             ticking = false;
+
         });
 
         ticking = true;
+
     }
 
 }, { passive: true });
 
 
-// Henter navigasjonsmenyen
-const navigation = document.querySelector(".navigation");
+// ========================================
+// 5. PLASSERING AV STICKY OVERSKRIFT
+// ========================================
 
-// Tilpasser overskriftens stoppunkt til menyens høyde
 function updateStickyPosition() {
-    stickyHeader.style.top = navigation.offsetHeight -25 + "px";
+
+    // Henter høyden på navigasjonsmenyen
+    const navHeight = navigation.offsetHeight;
+
+    // Lagrer menyens høyde som CSS-variabel
+    root.style.setProperty(
+        "--nav-height",
+        navHeight + "px"
+    );
+
+    // Lar øvre blader forsvinne bak navigasjonsmenyen
+    // før navnene og datoen fester seg
+    stickyHeader.style.top =
+        (navHeight - hero.offsetHeight - 5) + "px";
+
     updateScroll();
+
 }
 
-// Oppdaterer stoppunktet dersom menyens høyde endres
-const navigationObserver = new ResizeObserver(updateStickyPosition);
+
+// Oppdaterer stoppunktet dersom høyden endres
+const navigationObserver = new ResizeObserver(
+    updateStickyPosition
+);
 
 navigationObserver.observe(navigation);
+navigationObserver.observe(hero);
+
+
+// ========================================
+// 6. INITIALISERING
+// ========================================
 
 // Setter riktig stoppunkt ved åpning
 updateStickyPosition();
 
-
-// ========================================
-// 5. INITIALISERING
-// ========================================
-
-// Sørger for riktig animasjonstilstand ved åpning
+// Sørger for riktig animasjonstilstand
 updateScroll();
-

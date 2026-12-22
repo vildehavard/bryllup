@@ -1,58 +1,94 @@
-
 /* ========================================
-   1. FARGER OG SKRIFTTYPER
+   1. INNSTILLINGER
 ========================================= */
 
-/* Originale farger og skrifttyper fra det gamle prosjektet */
 :root {
     --background: #ebe7e2;
     --text-color: #3f493f;
-    --nav-color: #596859;
     --accent-color: #7d907b;
+
+    /* Felles papirtekstur – brukes av siden, rammen og sticky header */
+    --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.24 0.50' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2.5' diffuseConstant='1' lighting-color='white'%3E%3CfeDistantLight azimuth='135' elevation='45'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.05'/%3E%3C/svg%3E");
+
+    --nav-background: #737d68;
+    --nav-color: #f5f0e8;
+
+    /* Samme bokbinderstoff som desktop; bildet ligger ved siden av CSS-filen */
+    --cloth-image: url("./bokbinderstoff.png");
+    --cloth-size: 420px;
 
     --heading-font: "Cormorant Garamond", serif;
     --body-font: "Montserrat", sans-serif;
+
+    --header-margin: 12px;
 }
 
-/* Inkluderer padding og kantlinjer i elementenes bredde */
+
+/* ========================================
+   2. GRUNNLEGGENDE UTSEENDE
+========================================= */
+
 * {
     box-sizing: border-box;
 }
 
-/* Grunnleggende utseende for hele nettsiden */
 body {
     margin: 0;
     background-color: var(--background);
     color: var(--text-color);
     font-family: var(--heading-font);
     text-align: center;
-}
+
+    background-image: var(--paper-texture);
+
+    background-blend-mode: multiply;
+    background-repeat: repeat;
+    background-attachment: scroll;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    }
+
 
 
 /* ========================================
-   2. NAVIGASJON
+   3. NAVIGASJON
 ========================================= */
 
-/* Plasserer menylenkene på flere linjer ved behov */
 .navigation {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 6px 24px;
-    padding: 12px 12px;
-    background-color: var(--background);
+
+    gap: 6px clamp(8px, 3vw, 18px);  /* Mellomrom mellom menyvalg */
+    padding: 12px 12px;                 /* Menyens høyde og sideluft */
+
+    /* Fargen er den samme; bokbinderstoffet tilfører overflatestruktur */
+    background-color: var(--nav-background);
+    background-image: var(--cloth-image);
+    background-size: var(--cloth-size) auto;
+    background-repeat: repeat;
+    background-blend-mode: luminosity;
+
+    /* Diskret skygge over papiret */
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 3px 8px rgba(49, 49, 38, 0.22);
+
     position: sticky;
     top: 0;
     z-index: 200;
 }
 
-/* Utseende på menylenkene */
 .navigation a {
     color: var(--nav-color);
     font-family: var(--body-font);
-    font-size: 14px;
-    letter-spacing: 1px;
+
+    font-size: clamp(11px, 3vw, 14px);
+    letter-spacing: 0.8px;
+
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
@@ -60,222 +96,734 @@ body {
 
 
 /* ========================================
-   3. ØVRE FORSIDE
+   4. ØVRE BLADER
 ========================================= */
 
-/* Sentrerer illustrasjonen og introduksjonsteksten */
 .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0;
+    padding-top: 0;
 }
 
-/* Øvre illustrasjon med original bredde */
 .botanical-top {
     display: block;
     width: 75%;
     height: auto;
     margin: 0 auto;
+
+    /* Gjennomsiktigheten styres av script.js ved scrolling */
+    opacity: var(--top-opacity, 1);
     pointer-events: none;
 }
 
-/* "Vi skal gifte oss" med original skrifttype og kursiv */
-.intro {
-    font-family: var(--heading-font);
-    font-size: 20px;
-    font-style: italic;
-    font-weight: 400;
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
-
-
 /* ========================================
-   4. STICKY OVERSKRIFT
+   5. STICKY OVERSKRIFT
 ========================================= */
 
-/* Holder navn, dato, blader og RSVP øverst under scrolling */
 .sticky-header {
     position: sticky;
-    top:20px;
     z-index: 100;
+
     background-color: var(--background);
+
     padding: 5px 0 12px;
+    margin: 15px var(--header-margin) 0;
+
+    scroll-margin-top: var(--nav-height, 50px);
+
+    /* Felles papirtekstur, med ugjennomsiktig bakgrunn ved scrolling */
+    background-image: var(--paper-texture);
+    background-blend-mode: multiply;
+    background-repeat: repeat;
+    background-attachment: scroll;
+
 }
 
-
-
-/* Brudeparets navn.
-   Tilpasser størrelsen til smalere mobilskjermer. */
 .names {
     font-family: var(--heading-font);
-    font-size: clamp(30px, 12.5vw, 52px);
+    font-size: clamp(30px, 12vw, 52px);
     font-weight: 400;
     letter-spacing: 2px;
     line-height: 1.25;
-    margin-top: 0px;
-    margin-bottom: -20px
+
+    margin-top: -5px;
+    margin-bottom: -30px;
+
+    transform: scale(var(--name-scale, 1));
+
+    white-space: nowrap;
+    transform-origin: center center;
 }
 
-/* Gir &-tegnet den originale lysegrønne fargen */
 .names span {
     color: var(--accent-color);
     font-style: italic;
 }
 
-/* Bryllupsdato og sted */
 .wedding-details {
     font-family: var(--body-font);
     font-size: 10px;
     font-weight: 400;
     letter-spacing: 4px;
-    margin: 20px 0 10px;
+
+    margin: 20px 0 5px;
+    white-space: nowrap;
 }
 
 
 /* ========================================
-   5. NEDRE ILLUSTRASJON
+   6. NEDRE BLADER
 ========================================= */
 
-/* Sentrerer de nedre bladene */
 .botanical-bottom-wrapper {
     display: flex;
     justify-content: center;
     width: 100%;
 }
 
-/* Original bredde og proporsjoner */
 .botanical-bottom {
     display: block;
     width: 75%;
     height: auto;
+
+    /* Beholder scrollanimasjonen */
     transform-origin: top center;
+    transform: scale(var(--leaf-scale, 1));
+
     pointer-events: none;
 }
 
-
 /* ========================================
-   6. RSVP-KNAPPER
+   7. INVITASJON OG RSVP-KNAPP
 ========================================= */
 
-/* Originalt design på begge RSVP-knappene */
-.hero-rsvp,
-.navigation .nav-rsvp {
-    display: inline-block;
-    color: var(--accent-color);
-    font-family: var(--body-font);
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 3px solid var(--accent-color);
-    padding: 2px 8px;
+/* 7A. KORTETS STØRRELSE, FARGE OG SKYGGE */
+
+.invitation-row {
+    position: relative;
+
+    width: min(calc(100% - 40px), 600px);            /* Kortets bredde på mobil */
+    margin: 23px auto 24px;                  /* Luft over og under */
+    padding: 26px 20px 28px;                 /* Luft inni kortet */
+
+    background-color: rgba(226, 229, 218, 0.65);
+    border: 1px solid #d5d0c5;
+    border-radius: 1px;
+
+    /* De to første skyggene gir kortet tykkelse.
+       De to siste gir skygge på papiret under kortet. */
+    box-shadow:
+        0 2px 0 #d4cfc4,
+        0 3px 0 #c6c5c1,
+        0 12px 18px -4px rgba(60, 52, 40, 0.25),
+        0 4px 6px rgba(60, 52, 40, 0.12);
 }
 
-/* Avstand mellom nedre blader og RSVP-knappen */
-.hero-rsvp {
-    margin-top: 30px;
+/* 7B. DEKORATIV RAMME INNI KORTET */
+
+.invitation-row::before {
+    content: "";
+    position: absolute;
+
+    inset: 8px;                        /* Avstand fra kortets ytterkant */
+    border: 3px double #a4ab96;         /* Tykkelse og farge på rammen */
+
+    pointer-events: none;
 }
 
+/* 7C. PLASSERING AV TEKST OG KNAPP */
 
-/* ========================================
-   7. HOVEDINNHOLD
-========================================= */
+.invitation-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;                          /* Avstand fra hjertet til knappen */
 
-.dagsprogram {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* 7D. VELKOMSTTEKST OG HJERTE */
+
+main .welcome-text {
+    width: 100%;
+    margin: 0;
+
+    font-family: var(--heading-font);
+    font-size: clamp(21px, 5.5vw, 28px); /* Tekststørrelse */
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.25;
+    color: #3f493f;                     /* Kun velkomstteksten */
+    text-align: center;
+}
+
+.welcome-heart {
     display: block;
-    width: 60%;
-    max-width: 450px;
-    height: auto;
-    margin: 0px auto 15px;
+    font-size: 27px;
+    line-height: 1;
+    margin-top: 5px;                    /* Avstand fra tekst til hjerte */
+    color: #7d907b;
 }
 
-/* Sentrerer innholdet og gir luft mellom seksjonene */
+/* 7E. DEN FASTE RAMMEN RUNDT KNAPPEN */
+
+.rsvp-frame {
+    width: min(100%, 300px);            /* Knappens totale bredde */
+    padding: 3px;                      /* Avstand mellom ramme og knapp */
+
+    background-color: #596650;
+    border: 1px solid #596650;
+    border-radius: 4px;
+
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* 7F. SELVE RSVP-KNAPPEN */
+
+.rsvp-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;                          /* Avstand mellom tekstlinjene */
+
+    width: 100%;
+    min-height: 64px;                  /* Knappens høyde */
+    margin: 0;
+    padding: 10px 8px;
+
+    background-color: #737d68;
+    background-image: none;             /* Knappen har ensfarget overflate */
+    color: #f5f0e8;
+
+    border: 1px solid #a4ab96;
+    border-radius: 2px;
+
+    /* Knappens opphøyde kant */
+    box-shadow:
+        0 3px 0 #4d5946,
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+    font-family: var(--body-font);
+    font-size: 15px;
+    letter-spacing: 1.2px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        border-color 0.12s ease;
+}
+
+/* Øvre tekstlinje: TRYKK HER */
+
+.rsvp-button .button-bold {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+/* Nedre tekstlinje */
+
+.rsvp-button .button-subtext {
+    font-size: clamp(10px, 2.8vw, 12px);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+/* 7G. HOVER, NEDTRYKT KNAPP OG TASTATURFOKUS */
+
+.rsvp-button:hover {
+    background-color: #86927b;
+    filter: brightness(1.08);
+}
+
+/* På berøringsskjermer skal hover ikke bli hengende etter et trykk. */
+@media (hover: none) {
+    .rsvp-button:hover {
+        background-color: #737d68;
+        filter: none;
+    }
+}
+
+.rsvp-button:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    border-color: #687560;
+}
+
+.rsvp-button:focus-visible {
+    outline: 2px solid #3f493f;
+    outline-offset: 6px;
+}
+
+
+/* ========================================
+   8. HOVEDINNHOLD
+========================================= */
+
 main section {
     max-width: 700px;
     margin: 0 auto;
-    padding: 10px 30px;
-    text-align: center;
+    padding: 10px 25px;
 
-    /* Hindrer at seksjoner havner bak sticky-overskriften */
-    scroll-margin-top: 260px;
+    text-align: center;
+    scroll-margin-top: 240px;
 }
 
-/* Overskrifter i hovedinnholdet */
 main h2 {
-    font-size: 36px;
+    font-size: 30px;
     font-weight: 400;
     margin: 0 0 25px;
 }
 
-/* Vanlig brødtekst */
 main p {
     font-size: 16px;
     line-height: 1.5;
 }
 
-/* Avstand mellom avsnittene i velkomstteksten */
 #informasjon p {
     margin: 0 0 20px;
 }
 
-/* ========================================
-   SCROLLANIMASJONER
-========================================= */
-
-/* Navnene krymper mot midten */
-.names {
-    transform-origin: center center;
-    transform: scale(var(--name-scale, 1));
-}
-
-/* Øvre blader fader gradvis ut */
-.botanical-top {
-    opacity: var(--top-opacity, 1);
-}
-
-/* Introduksjonsteksten fader gradvis ut */
-.intro {
-    opacity: var(--intro-opacity, 1);
-}
-
-/* Nedre blader krymper mot midten øverst */
-.botanical-bottom {
-    transform-origin: top center;
-    transform: scale(var(--leaf-scale, 1));
-}
 
 /* ========================================
-   MELLOMROM ETTER SCROLLING
+   9. PROGRAM
 ========================================= */
 
-/* Avstand mellom navn og dato/sted */
+/* Overskrift med botaniske blader */
+.program-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 100%;
+    gap: 5px;
+
+    margin: 0 auto;
+    padding: 0;
+}
+
+
+/* PROGRAM */
+.program-title-row .program-heading {
+    flex-shrink: 0;
+
+    margin: 0;
+
+    font-size: clamp(25px, 6.8vw, 34px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+
+/* Bladillustrasjoner */
+.program-botanical {
+    position: static;
+    transform: none;
+
+    display: block;
+
+    width: clamp(46px, 15vw, 70px);
+    height: auto;
+
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+
+/* Meir info kjem */
+.program-intro {
+    display: block;
+    width: 100%;
+
+    margin: 5px 0 24px;
+
+    font-family: var(--heading-font);
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.2;
+
+    text-align: center;
+}
+
+
+/* Fredag og lørdag – én kolonne på telefon, to på brede skjermer */
+.program-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 25px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.program-day {
+    min-width: 0;
+}
+
+
+/* Dagsoverskrifter */
+.program-day h3 {
+    margin: 0 0 12px;
+
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+
+    text-align: center;
+}
+
+
+/* Tidslinjen */
+.program-timeline {
+    position: relative;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* Stiplet linje mellom programpunktene */
+
+.program-item::before {
+    content: "";
+    position: absolute;
+
+    left: 59px;
+    top: 0;
+    bottom: 0;
+
+    border-left: 2px dashed var(--text-color);
+}
+
+/* Starter ved første prikk */
+
+.program-item:first-child::before {
+    top: 50%;
+}
+
+/* Stopper ved siste prikk */
+
+.program-item:last-child::before {
+    bottom: 50%;
+}
+
+/* Ingen linje dersom det kun er ett programpunkt */
+
+.program-item:only-child::before {
+    display: none;
+}
+
+
+/* Programpunkt */
+.program-item {
+    display: grid;
+
+    grid-template-columns: 48px 14px 36px minmax(0, 1fr);
+
+    align-items: center;
+    gap: 5px;
+
+    min-height: 100px;
+    position: relative;
+}
+
+
+/* Tidspunkt */
+.program-time {
+    font-family: var(--heading-font);
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* Prikker */
+.program-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    background-color: var(--text-color);
+
+    justify-self: center;
+    z-index: 1;
+}
+
+
+/* Illustrasjoner */
+.program-icon {
+    display: block;
+
+    width: 34px;
+    height: 46px;
+
+    color: var(--text-color);
+    overflow: visible;
+}
+
+
+/* Aktivitetstekst */
+.program-description {
+    min-width: 0;
+    text-align: left;
+}
+
+.program-description h4 {
+    margin: 0;
+
+    font-family: var(--heading-font);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.program-description p {
+    margin: 5px 0 0;
+
+    font-family: var(--heading-font);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   10. REDUSERT BEVEGELSE
+========================================= */
+
+/* Respekter systeminnstillingen for mindre bevegelse på RSVP-knappen. */
+
+@media (prefers-reduced-motion: reduce) {
+    .rsvp-button {
+        transition: none;
+    }
+}
+
+
+/* ========================================
+   11. UTSEENDE ETTER SCROLLING
+========================================= */
+
 .sticky-header.is-stuck .names {
+    margin-top: 5px;
     margin-bottom: -35px;
 }
 
-/* Avstand mellom dato/sted og blader */
 .sticky-header.is-stuck .wedding-details {
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
-/* Avstand mellom blader og RSVP */
 .sticky-header.is-stuck .botanical-bottom-wrapper {
     margin-bottom: -10px;
 }
 
-/* Avstand over RSVP-knappen */
-.sticky-header.is-stuck .hero-rsvp {
-    margin-top: 3px;
-}
-
-/* Avstand under RSVP-knappen */
 .sticky-header.is-stuck {
-    padding-bottom: 12px;
+    box-shadow: none;
+    border-radius: 0;
+
+    padding-bottom: 25px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black calc(100% - 20px),
+        transparent 100%
+    );
 }
 
-/* Navnenes plassering etter scrolling */
-.sticky-header.is-stuck .names {
-    margin-top: 5px;
+.sticky-header.is-stuck::before {
+    content: "";
+    position: absolute;
+
+    inset: 0 calc(-1 * var(--header-margin));
+
+    background: inherit;
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   12. TILPASNING TIL SKJERMBREDDEN
+========================================= */
+
+/* På brede mobiler/nettbrett kan fredag og lørdag stå ved siden av hverandre. */
+
+@media (min-width: 650px) {
+    .program-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        max-width: 700px;
+    }
+}
+
+/* Litt mindre bokstaver og sideluft på de aller smaleste telefonene. */
+
+@media (max-width: 350px) {
+    .navigation a {
+        font-size: 10.5px;
+        letter-spacing: 0.6px;
+    }
+
+    .names {
+        font-size: clamp(29px, 11.5vw, 40px);
+        letter-spacing: 1.5px;
+    }
+
+    .wedding-details {
+        letter-spacing: 2.8px;
+    }
+
+    .invitation-row {
+        width: calc(100% - 36px);
+        padding: 22px 15px 24px;
+    }
+
+    main section {
+        padding-inline: 20px;
+    }
+}
+
+
+/* ========================================
+   13. DEKORATIVE PAPIRKANTER
+========================================= */
+
+.paper-page {
+    position: relative;
+    display: flow-root;
+    flex: 1 0 auto;
+
+    /* Samme ugjennomsiktige papirbakgrunn som hero og body */
+    background-image: var(--paper-texture);
+    background-blend-mode: multiply;
+    background-repeat: repeat;
+    background-attachment: scroll;
+    background-color: var(--background);
+}
+
+/* Doble kantlinjer langs sidene */
+
+.paper-page::after {
+    content: "";
+    position: absolute;
+
+    top: 12px;                          /* Avstand fra øvre kant */
+    bottom: 12px;                       /* Avstand fra nedre kant */
+    left: 8px;                         /* Avstand fra venstre side */
+    right: 8px;                        /* Avstand fra høyre side */
+
+    border: 3px double rgba(115, 125, 104, 0.45);
+
+    pointer-events: none;
+    z-index: 101;
+}
+
+
+/* KOMPAKT INVITASJONSKORT PÅ MOBIL */
+
+.invitation-row {
+    width: 85%;
+    padding: 16px 18px 18px;
+    margin: 15px auto 20px;
+}
+
+.invitation-row::before {
+    inset: 7px;
+    border-width: 3px;
+}
+
+main .welcome-text {
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.welcome-heart {
+    font-size: 21px;
+    margin-top: 4px;
+}
+
+.invitation-inner {
+    gap: 8px;
+}
+
+.rsvp-frame {
+    width: min(90%, 250px);
+}
+
+.rsvp-button {
+    min-height: 48px;
+    padding: 8px 5px;
+}
+
+.rsvp-button .button-bold {
+    font-size: 16px;
+}
+
+.rsvp-button .button-subtext {
+    font-size: 10px;
+}
+
+/* KOMPAKT PROGRAM PÅ MOBIL */
+
+main section.program-section {
+    padding: 10px 18px 20px;
+}
+
+.program-columns {
+    gap: 14px;
+}
+
+.program-item {
+    min-height: 76px;
+}
+
+.program-day h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+@media (min-width: 390px) {
+    .program-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .program-item {
+        grid-template-columns: 34px 12px 25px minmax(0, 1fr);
+        gap: 3px;
+    }
+
+    .program-item::before {
+        left: 42px;
+    }
+
+    .program-time {
+        font-size: 11px;
+    }
+
+    .program-icon {
+        width: 25px;
+        height: 36px;
+    }
+
+    .program-description h4,
+    .program-description p {
+        font-size: 12px;
+    }
 }

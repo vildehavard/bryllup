@@ -8,7 +8,6 @@
 
     <title>Vilde & Håvard</title>
 
-    <!-- SKRIFTTYPER -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -17,87 +16,275 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+<body id="hjem">
 
     <!-- NAVIGASJON -->
-
     <nav class="navigation">
         <a href="#hjem">Heim</a>
-        <a href="#informasjon">Informasjon</a>
-        <a href="#program">Program</a>
+        <a href="../INFO/index.html">PRAKTISK INFO</a>
+        <a href="../OVERNATTING/index.html">Overnatting</a>
         <a href="../MEME/index.html">YODA?</a>
     </nav>
 
+    <!-- RAMMEN RUNDT HELE PAPIRSIDEN -->
+    <div class="paper-page">
 
-   <!-- ØVRE FORSIDE -->
+        <!-- HERO OG STICKY OVERSKRIFT -->
+        <div class="sticky-header">
 
-<header class="hero" id="hjem">
+            <header class="hero">
+                <img class="botanical-top"
+                     src="../ASSETS/Images/botanical-top.png"
+                     alt="">
+            </header>
 
-    <img class="botanical-top"
-         src="../ASSETS/Images/botanical-top.png"
-         alt="">
+            <h1 class="names">Vilde <span>&amp;</span> Håvard</h1>
 
-   <!-- <p class="intro">Me skal gifta oss</p>
+            <p class="wedding-details">3. JULI 2027 · LÆRDAL</p>
 
-</header>
+            <div class="botanical-bottom-wrapper">
+                <img class="botanical-bottom"
+                     src="../ASSETS/Images/botanical-bottom.png"
+                     alt="">
+            </div>
 
+        </div>
 
-<!-- STICKY OVERSKRIFT -->
+        <!-- HOVEDINNHOLD -->
+        <main>
 
-<div class="sticky-header">
+            <!-- INVITASJON -->
+            <div class="invitation-row">
+                <div class="invitation-inner">
 
-    <h1 class="names">Vilde <span>&amp;</span> Håvard</h1>
+                    <p class="welcome-text">
+                        Me gledar oss til å feira dagen saman med dykk!
+                        <span class="welcome-heart">♡</span>
+                    </p>
 
-    <p class="wedding-details">3. JULI 2027 · LÆRDAL</p>
+                    <!-- Rammen står stille når selve knappen trykkes ned -->
+                    <div class="rsvp-frame">
+                        <a class="rsvp-button" href="../RSVP/index.html">
+                            <span class="button-bold">TRYKK HER</span>
+                            <span class="button-subtext">for å svara på invitasjonen</span>
+                        </a>
+                    </div>
 
-    <div class="botanical-bottom-wrapper">
+                </div>
+            </div>
 
-        <img class="botanical-bottom"
-             src="../ASSETS/Images/botanical-bottom.png"
-             alt="">
+            <!-- INFORMASJON -->
+            <section id="informasjon">
+            </section>
 
+            <!-- PROGRAM -->
+            <section class="program-section" id="program">
+
+                <div class="program-title-row">
+
+                    <img src="../ASSETS/images/botanical-left.png"
+                         class="program-botanical"
+                         alt="">
+
+                    <h2 class="program-heading">PROGRAM</h2>
+
+                    <img src="../ASSETS/images/botanical-right.png"
+                         class="program-botanical"
+                         alt="">
+
+                </div>
+
+                <p class="program-intro">Meir info kjem.</p>
+
+                <!-- FREDAG OG LØRDAG -->
+                <div class="program-columns">
+
+                    <!-- FREDAG -->
+                    <div class="program-day">
+
+                        <h3>FREDAG 02.07</h3>
+
+                        <ol class="program-timeline">
+
+                            <li class="program-item">
+
+                                <span class="program-time">KVELD</span>
+
+                                <span class="program-dot"></span>
+
+                                <svg class="program-icon"
+                                     viewBox="0 0 70 70"
+                                     aria-hidden="true">
+
+                                    <g fill="none"
+                                       stroke="currentColor"
+                                       stroke-width="1.5"
+                                       stroke-linecap="round"
+                                       stroke-linejoin="round">
+
+                                        <path d="M10 31 Q35 23 60 31 L55 47 Q35 53 15 47 Z"/>
+                                        <path d="M15 47 L11 62 M55 47 L60 62"/>
+                                        <path d="M8 62 H63"/>
+
+                                        <path d="M14 35 Q35 29 57 35"/>
+                                        <path d="M18 30 L22 45 M30 28 L32 48 M43 28 L42 48 M54 30 L50 45"/>
+
+                                        <path d="M22 23 Q15 16 23 10"/>
+                                        <path d="M35 22 Q28 13 36 6"/>
+                                        <path d="M48 23 Q43 16 50 11"/>
+
+                                    </g>
+                                </svg>
+
+                                <div class="program-description">
+                                    <h4>GRILLKVELD</h4>
+                                    <p>
+                                        Ein uformell kveld med grilling
+                                        og hygge for dei som kjem fredag.
+                                    </p>
+                                </div>
+
+                            </li>
+
+                        </ol>
+                    </div>
+
+                    <!-- LØRDAG -->
+                    <div class="program-day">
+
+                        <h3>LØRDAG 03.07</h3>
+
+                        <ol class="program-timeline">
+
+                            <!-- VELKOMMEN -->
+                            <li class="program-item">
+
+                                <span class="program-time">14:30</span>
+
+                                <span class="program-dot"></span>
+
+                                <svg class="program-icon"
+                                     viewBox="0 0 70 70"
+                                     aria-hidden="true">
+
+                                    <g fill="none"
+                                       stroke="currentColor"
+                                       stroke-width="1.4"
+                                       stroke-linecap="round"
+                                       stroke-linejoin="round">
+
+                                        <path d="M3 35 L18 15 L27 27 L39 9 L65 38"/>
+
+                                        <path d="M30 39 L44 28 L59 39 V57 H30 Z"/>
+                                        <path d="M27 39 L44 25 L62 39"/>
+                                        <path d="M39 57 V44 H49 V57"/>
+                                        <path d="M53 45 H57 V50 H53 Z"/>
+
+                                        <path d="M3 58 Q20 52 30 59 M45 61 Q55 56 67 59"/>
+
+                                        <path d="M13 49 V59 M9 34 Q4 26 13 22 Q22 25 18 35 Q23 43 13 46 Q5 44 9 34 Z"/>
+
+                                    </g>
+                                </svg>
+
+                                <div class="program-description">
+                                    <h4>VELKOMMEN TIL KAPTEINSGARDEN</h4>
+                                </div>
+
+                            </li>
+
+                            <!-- VIELSE -->
+                            <li class="program-item">
+
+                                <span class="program-time">15:00</span>
+
+                                <span class="program-dot"></span>
+
+                                <svg class="program-icon"
+                                     viewBox="0 0 70 70"
+                                     aria-hidden="true">
+
+                                    <g fill="none"
+                                       stroke="currentColor"
+                                       stroke-width="1.4"
+                                       stroke-linecap="round"
+                                       stroke-linejoin="round">
+
+                                        <path d="M16 35 Q35 3 54 35"/>
+                                        <path d="M13 35 V55 M57 35 V55"/>
+                                        <path d="M13 35 Q35 24 57 35"/>
+
+                                        <path d="M27 21 Q22 15 27 12 Q32 15 27 21"/>
+                                        <path d="M35 15 Q30 9 35 6 Q40 9 35 15"/>
+                                        <path d="M43 21 Q38 15 43 12 Q48 15 43 21"/>
+
+                                        <path d="M3 43 V53 H17 V43 Z M5 53 L4 61 M15 53 L16 61"/>
+                                        <path d="M53 43 V53 H67 V43 Z M55 53 L54 61 M65 53 L66 61"/>
+
+                                        <path d="M27 39 L35 55 L43 39"/>
+                                        <path d="M35 55 V63"/>
+
+                                    </g>
+                                </svg>
+
+                                <div class="program-description">
+                                    <h4>VIELSE</h4>
+                                </div>
+
+                            </li>
+
+                            <!-- MIDDAG OG FEST -->
+                            <li class="program-item">
+
+                                <span class="program-time">17:00 →</span>
+
+                                <span class="program-dot"></span>
+
+                                <svg class="program-icon"
+                                     viewBox="0 0 70 70"
+                                     aria-hidden="true">
+
+                                    <g fill="none"
+                                       stroke="currentColor"
+                                       stroke-width="1.4"
+                                       stroke-linecap="round"
+                                       stroke-linejoin="round">
+
+                                        <circle cx="35" cy="39" r="20"/>
+                                        <circle cx="35" cy="39" r="14"/>
+
+                                        <path d="M29 23 L40 23 L44 39 L35 47 L26 39 Z"/>
+                                        <path d="M35 31 Q29 34 35 38 Q41 34 35 31"/>
+
+                                        <path d="M7 23 V43 M3 23 V32 M11 23 V32 M7 43 V61"/>
+
+                                        <path d="M62 23 Q68 33 64 43 V61"/>
+
+                                        <path d="M50 7 H63 L61 24 Q57 29 53 24 Z"/>
+                                        <path d="M57 27 V38 M52 38 H62"/>
+
+                                    </g>
+                                </svg>
+
+                                <div class="program-description">
+                                    <h4>MIDDAG OG FEST</h4>
+                                    <p>
+                                        Feiring, god mat og fest utover kvelden.
+                                    </p>
+                                </div>
+
+                            </li>
+
+                        </ol>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
     </div>
-
-    <a class="hero-rsvp" href="../RSVP/index.html">
-        Svar på invitasjonen
-    </a>
-
-</div>
-
-
-    <!-- HOVEDINNHOLD -->
-
-    <main>
-
-        <section id="informasjon">
-            <p>Vi gleder oss til å feire dagen sammen med dere!</p>
-            <p><strong>Mer info kommer.</strong></p>
-        </section>
-
-       <!-- Informasjon om bryllupsprogrammet -->
-        <section id="program">
-
-            <h2>DAGENS PROGRAM</h2>
-
-
-        </section>
-
-        <img class="dagsprogram"
-             src="../ASSETS/Images/Dagsprogram1.jpg"
-             alt="Dagsprogram for bryllupet">
-        
-        </section>
-
-
-    </main>
-
-
-    <!-- ========================================
-         JAVASCRIPT
-    ========================================= -->
 
     <script src="./script.js"></script>
 
 </body>
-
 </html>

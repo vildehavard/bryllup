@@ -1,240 +1,181 @@
-// ============================================================
-// SCROLLANIMASJONER – DESKTOP
-//
-// Alle designinnstillinger ligger i style.css.
-// Denne filen trenger normalt ikke endres.
-// ============================================================
 
+/* ========================================
+   1. ELEMENTER
+========================================= */
 
-// ========================================
-// 1. ELEMENTER
-// ========================================
-
-const root = document.documentElement;
-const navigation = document.querySelector(".navigation");
+// Henter den faste overskriften
 const stickyHeader = document.querySelector(".sticky-header");
 
+// Henter navigasjonsmenyen
+const navigation = document.querySelector(".navigation");
 
-// ========================================
-// 2. HENT INNSTILLINGER FRA CSS
-// ========================================
+// Henter beholderen med de øvre bladene
+const hero = document.querySelector(".hero");
 
-let scrollDistance;
-let leafFadeDistance;
-let introFadeDistance;
-
-let finalNameScale;
-let finalDateScale;
-let finalLeafScale;
-
-function readSettings() {
-
-    const settings = getComputedStyle(root);
-
-    // Leser pikselverdier fra CSS
-
-    scrollDistance = Math.max(
-        1,
-        parseFloat(settings.getPropertyValue("--scroll-distance"))
-    );
-
-    leafFadeDistance = Math.max(
-        1,
-        parseFloat(settings.getPropertyValue("--leaf-fade-distance"))
-    );
-
-    introFadeDistance = Math.max(
-        1,
-        parseFloat(settings.getPropertyValue("--intro-fade-distance"))
-    );
-
-    // Gjør prosentverdier om til desimaltall
-
-    finalNameScale = parseFloat(
-        settings.getPropertyValue("--names-after-scroll")
-    ) / 100;
-
-    finalDateScale = parseFloat(
-        settings.getPropertyValue("--date-after-scroll")
-    ) / 100;
-
-    finalLeafScale = parseFloat(
-        settings.getPropertyValue("--bottom-leaves-after-scroll")
-    ) / 100;
-}
+// Henter rot-elementet for CSS-variabler
+const root = document.documentElement;
 
 
-// ========================================
-// 3. SCROLLANIMASJONER
-// ========================================
+/* ========================================
+   2. ANIMASJONSINNSTILLINGER
+========================================= */
 
-let lastScroll = -1;
+// Antall piksler man scroller før animasjonen er ferdig
+const scrollDistance = 100;
+
+// Navnenes størrelse etter scrolling
+const finalNameScale = 0.75;
+
+// De nedre bladenes størrelse etter scrolling
+const finalLeafScale = 0.60;
+
+// Antall piksler før øvre blader er helt borte
+const leafFadeDistance = 60;
+
+// Antall piksler før introduksjonsteksten er borte
+const introFadeDistance = 80;
+
+
+/* ========================================
+   3. OPPDATERING VED SCROLLING
+========================================= */
 
 function updateScroll() {
 
+    // Henter scrollposisjonen
     const scroll = Math.max(0, window.scrollY);
 
-    const animationEnd = Math.max(
-        scrollDistance,
-        leafFadeDistance,
-        introFadeDistance
+    // Beregner animasjonens fremdrift fra 0 til 1
+    const progress = Math.min(scroll / scrollDistance, 1);
+
+
+    // ====================================
+    // VILDE & HÅVARD
+    // ====================================
+
+    // Reduserer navnenes størrelse gradvis
+    const nameScale = 1 - progress * (1 - finalNameScale);
+
+    root.style.setProperty("--name-scale", nameScale);
+
+
+    // ====================================
+    // ØVRE BLADER
+    // ====================================
+
+    // Reduserer synligheten gradvis
+    const topOpacity = 1 - Math.min(scroll / leafFadeDistance, 1);
+
+    root.style.setProperty("--top-opacity", topOpacity);
+
+
+    // ====================================
+    // INTRODUKSJONSTEKST
+    // ====================================
+
+    // Reduserer synligheten gradvis
+    const introOpacity = 1 - Math.min(scroll / introFadeDistance, 1);
+
+    root.style.setProperty("--intro-opacity", introOpacity);
+
+
+    // ====================================
+    // NEDRE BLADER
+    // ====================================
+
+    // Reduserer størrelsen gradvis
+    const leafScale = 1 - progress * (1 - finalLeafScale);
+
+    root.style.setProperty("--leaf-scale", leafScale);
+
+
+    // ====================================
+    // STICKY OVERSKRIFT
+    // ====================================
+
+    // Kontrollerer om overskriften har nådd stoppunktet
+    const currentTop = stickyHeader.getBoundingClientRect().top;
+
+    const stickyTop = parseFloat(
+        getComputedStyle(stickyHeader).top
     );
 
-    const limitedScroll = Math.min(scroll, animationEnd);
-
-    // Unngår unødvendige oppdateringer
-    // når animasjonen er ferdig.
-
-    if (limitedScroll === lastScroll) return;
-
-    lastScroll = limitedScroll;
-
-    const progress = Math.min(
-        limitedScroll / scrollDistance,
-        1
+    // Aktiverer utseendet etter scrolling
+    stickyHeader.classList.toggle(
+        "is-stuck",
+        currentTop <= stickyTop + 0.5
     );
 
-
-    // Vilde & Håvard
-
-    const nameScale =
-        1 - progress * (1 - finalNameScale);
-
-
-    // Dato og sted
-
-    const dateScale =
-        1 - progress * (1 - finalDateScale);
-
-
-    // Nedre blader
-
-    const leafScale =
-        1 - progress * (1 - finalLeafScale);
-
-
-    // Øvre blader
-
-    const topOpacity =
-        1 - Math.min(
-            limitedScroll / leafFadeDistance,
-            1
-        );
-
-
-    // Vi skal gifte oss
-
-    const introOpacity =
-        1 - Math.min(
-            limitedScroll / introFadeDistance,
-            1
-        );
-
-
-    // Sender verdiene til CSS
-
-    root.style.setProperty(
-        "--scroll-progress",
-        progress
-    );
-
-    root.style.setProperty(
-        "--name-scale",
-        nameScale
-    );
-
-    root.style.setProperty(
-        "--date-scale",
-        dateScale
-    );
-
-    root.style.setProperty(
-        "--leaf-scale",
-        leafScale
-    );
-
-    root.style.setProperty(
-        "--top-opacity",
-        topOpacity
-    );
-
-    root.style.setProperty(
-        "--intro-opacity",
-        introOpacity
-    );
 }
 
 
-// ========================================
-// 4. EFFEKTIV SCROLLHÅNDTERING
-// ========================================
+/* ========================================
+   4. EFFEKTIV SCROLLHÅNDTERING
+========================================= */
 
+// Hindrer unødvendige animasjonsoppdateringer
 let ticking = false;
 
+// Oppdaterer animasjonen i takt med nettleserens bilder
 window.addEventListener("scroll", () => {
 
     if (!ticking) {
-
-        ticking = true;
 
         requestAnimationFrame(() => {
 
             updateScroll();
 
             ticking = false;
+
         });
+
+        ticking = true;
+
     }
 
 }, { passive: true });
 
 
-// ========================================
-// 5. STICKY POSISJON
-// ========================================
+/* ========================================
+   5. PLASSERING AV STICKY OVERSKRIFT
+========================================= */
 
 function updateStickyPosition() {
 
+    // Henter høyden på navigasjonsmenyen
     const navHeight = navigation.offsetHeight;
 
+    // Lagrer menyens høyde som CSS-variabel
     root.style.setProperty(
         "--nav-height",
         navHeight + "px"
     );
 
-    root.style.setProperty(
-        "--header-height",
-        navHeight + stickyHeader.offsetHeight + "px"
-    );
+    // Lar øvre blader forsvinne bak navigasjonsmenyen
+    // før navnene og datoen fester seg
+    stickyHeader.style.top =
+        (navHeight - hero.offsetHeight - 5) + "px";
+
+    updateScroll();
+
 }
 
-const headerObserver = new ResizeObserver(
+
+// Oppdaterer stoppunktet dersom høyden endres
+const navigationObserver = new ResizeObserver(
     updateStickyPosition
 );
 
-headerObserver.observe(navigation);
-headerObserver.observe(stickyHeader);
+navigationObserver.observe(navigation);
+navigationObserver.observe(hero);
 
 
-// ========================================
-// 6. ENDRING AV VINDUSSTØRRELSE
-// ========================================
+/* ========================================
+   6. INITIALISERING
+========================================= */
 
-window.addEventListener("resize", () => {
-
-    readSettings();
-
-    lastScroll = -1;
-
-    updateScroll();
-    updateStickyPosition();
-
-});
-
-
-// ========================================
-// 7. INITIALISERING
-// ========================================
-
-readSettings();
+// Setter riktig stoppunkt ved åpning
 updateStickyPosition();
+
+// Sørger for riktig animasjonstilstand
 updateScroll();
