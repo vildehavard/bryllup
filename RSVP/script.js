@@ -33,6 +33,18 @@ const confirmationTitle = document.getElementById("confirmation-title");
 const confirmationMessage = document.getElementById("confirmation-message");
 const confirmationSummary = document.getElementById("confirmation-summary");
 
+/* Sender besøkende tilbake til riktig forside */
+document.getElementById("home-button").addEventListener("click", function(event) {
+    event.preventDefault();
+
+    /* Sjekker om skjermen er mobil eller desktop */
+    if (window.matchMedia("(max-width: 768px)").matches) {
+        window.location.href = "../MOBIL/index.html";
+    } else {
+        window.location.href = "../DESKTOP/index.html";
+    }
+});
+
 let guestCounter = 0;
 let isSubmitting = false;
 
@@ -431,9 +443,11 @@ function hideError() {
    10. KONTROLLER INNSENDINGEN
    ======================================== */
 
-function validateGuests(guests) {
+/* ========================================
+   10. KONTROLLER INNSENDINGEN
+   ======================================== */
 
-    const registeredNames = new Set();
+function validateGuests(guests) {
 
     for (const guest of guests) {
 
@@ -454,26 +468,9 @@ function validateGuests(guests) {
 
         }
 
-
-        // Normaliserer navnet før duplikatkontroll
-
-        const normalizedName = guest.full_name
-            .toLowerCase()
-            .trim()
-            .replace(/\s+/g, " ");
-
-
-        // Hindrer at samme gjest legges til flere ganger
-
-        if (registeredNames.has(normalizedName)) {
-
-            return `${guest.full_name} er lagt til flere ganger.`;
-
-        }
-
-        registeredNames.add(normalizedName);
-
     }
+
+    // Navnetreff og duplikater håndteres i Supabase
 
     return null;
 

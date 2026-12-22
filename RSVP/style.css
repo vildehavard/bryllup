@@ -7,7 +7,8 @@
     --background: #ebe7e2;
     --card-background: #f7f5f1;
     --text: #3f493f;
-    --navigation: #596859;
+     --nav-background: #737d68;
+    --nav-color: #f5f0e8;
     --accent: #7d907b;
     --border: #d4d9d0;
     --muted: #777e75;
@@ -53,24 +54,32 @@ textarea {
    ======================================== */
 
 .navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px clamp(35px, 4vw, 75px);
+    padding: 20px 30px;
+
+    background-color: var(--nav-background);
+
     position: sticky;
     top: 0;
-    z-index: 100;
-    background: var(--navigation);
-    padding: 14px 24px;
+    z-index: 200;
 }
 
 .navigation a {
-    color: white;
+    color: var(--nav-color);
+    font-family: var(--body-font);
+
+    font-size: clamp(17px, 1.6vw, 25px);
+    letter-spacing: clamp(1.5px, 0.16vw, 2.5px);
+
+    text-transform: uppercase;
     text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 0.5px;
+    white-space: nowrap;
 }
-
-.navigation a:hover {
-    opacity: 0.8;
-}
-
 
 /* ========================================
    3. SIDENS HOVEDINNHOLD
@@ -384,9 +393,13 @@ textarea {
 }
 
 .primary-button {
-    background: var(--navigation);
-    color: white;
-    border: 1px solid var(--navigation);
+    background-color: var(--nav-background);      /* Samme bakgrunn som navigasjonen */
+    color: var(--nav-color);                      /* Samme tekstfarge som navigasjonen */
+    border: 1px solid var(--nav-background);      /* Samme kantfarge */
+}
+
+.primary-button:hover {
+    background: #485748;                     /* Bakgrunnsfarge ved hover */
 }
 
 .primary-button:hover {
@@ -400,7 +413,7 @@ textarea {
 
 .secondary-button {
     background: transparent;
-    color: var(--navigation);
+    color: var(--nav-background);
     border: 1px dashed var(--accent);
     margin-bottom: 25px;
 }
